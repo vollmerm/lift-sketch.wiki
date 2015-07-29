@@ -1,3 +1,10 @@
+In addition to the actual Scala implementation of Lift, we have tried
+two systems for (experimentally) formalizing the language: Idris
+and Isabelle.
+
+In this document I'm borrowing the type declarations from
+the Idris code.
+
 High Level
 ==========
 
@@ -39,6 +46,9 @@ reduce : {a: Type} -> {i: Size} ->
 Split
 -----
 
+It should be obvious from the type what this function does. It's
+breaking up an array into chunks.
+
 ```idris
 split : {a: Type} -> {i: Size} ->
         (n: Size) -> Array a (n * i) -> Array (Array a n) i
@@ -54,6 +64,11 @@ join : {a: Type} -> {i: Size} -> {j: Size} ->
 
 Iterate
 -------
+
+Note that this is not quite a perfect type declaration for `iterate`.
+The function passed to iterate should be able to artibrarily change
+the size of the array it processes. We haven't come up with a nice
+way to represent this in Idris yet.
 
 ```idris
 iterate : {a: Type} -> {i: Size} -> {j: Size} ->
@@ -87,6 +102,8 @@ functions may be nested, but the current language design ignores this.
 
 Map
 ---
+
+These functions are just aliases for `map` in the Idris code.
 
   * mapWorkgroup
 
