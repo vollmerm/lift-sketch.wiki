@@ -1,0 +1,108 @@
+High Level
+==========
+
+Map
+---
+
+```idris
+map : {a: Type} -> {b: Type} -> {i: Size} ->
+      (a -> b) -> Array a i -> Array b i
+
+```
+
+Zip
+---
+
+```idris
+zip : {a: Type} -> {b: Type} -> {i: Size} ->
+      Array a i -> Array b i -> Array (a, b) i
+```
+
+Reduce
+------
+
+```idris
+reduce : {a: Type} -> {i: Size} ->
+         ((a,a) -> a) -> a -> Array a i -> Array a 1
+```
+
+Split
+-----
+
+```idris
+split : {a: Type} -> {i: Size} ->
+        (n: Size) -> Array a (n * i) -> Array (Array a n) i
+```
+
+Join
+----
+
+```idris
+join : {a: Type} -> {i: Size} -> {j: Size} ->
+       Array (Array a i) j -> Array a (j * i)
+```
+
+Iterate
+-------
+
+```idris
+iterate : {a: Type} -> {i: Size} -> {j: Size} ->
+          (n: Size) -> ( {m: Size} -> Array a (i * m) -> Array a m ) ->
+```
+
+Reorder
+-------
+
+```idris
+reorder : {a: Type} -> {i: Size} ->
+          Array a i -> Array a i
+```
+
+Transpose
+---------
+
+```idris
+transpose : {a: Type} -> {i: Size} -> {j: Size} ->
+            Array (Array a i) j -> Array (Array a j) i
+```
+
+Low Level
+=========
+
+Map
+---
+
+  * mapWorkgroup
+
+  * mapLocal
+
+  * mapGlobal
+
+  * mapSeq
+
+  * mapVec
+
+Reduce
+------
+
+```idris
+reduceSeq : {a: Type} -> {b: Type} -> {i: Size} ->
+            ((a,b) -> a) -> a -> Array b i -> Array a 1
+
+reducePart : {a: Type} -> {i: Size} ->
+             ((a,a) -> a) -> a -> {n: Size} -> 
+             Array a (n * i) -> Array a n
+```
+
+Misc
+----
+
+   * toGlobal
+
+   * toLocal
+
+   * reorderStride
+
+   * splitVec
+
+   * joinVec
