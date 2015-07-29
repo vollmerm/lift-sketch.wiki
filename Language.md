@@ -1,6 +1,16 @@
 High Level
 ==========
 
+These are the forms in the higher level part of the language, called
+"algorithmic skeletons" in the paper.
+
+Currently, they don't generate code directly. They must be rewritten into
+low level forms (see below) before code generation. These high level forms
+may co-exist with low level forms in the same expression.
+
+Some of these forms, like `reorder` (?), produce "views," which are basically
+delayed index computations. 
+
 Map
 ---
 
@@ -68,6 +78,12 @@ transpose : {a: Type} -> {i: Size} -> {j: Size} ->
 
 Low Level
 =========
+
+The low level forms are mostly specializations of the above "skeletons."
+
+There are some restrictions that are not evident in the types of the
+functions. For example, nesting: the framework enforces rules on how these
+functions may be nested, but the current language design ignores this.
 
 Map
 ---
