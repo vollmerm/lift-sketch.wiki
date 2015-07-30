@@ -96,3 +96,10 @@ implementation as it is (using strings of OpenCL code), but if we're
 implementing the language in Haskell or writing it up in a paper
 we should probably get this nailed down.
 
+
+TODO (short term
+================
+
+  * Work out on paper or in this wiki a sketch of the language.
+
+  * Implement the language definition in Haskell with GADTs.
