@@ -97,7 +97,7 @@ implementing the language in Haskell or writing it up in a paper
 we should probably get this nailed down.
 
 
-TODO (short term
+TODO (short term)
 ================
 
   * Work out on paper or in this wiki a sketch of the language.
