@@ -5,8 +5,8 @@ and Isabelle.
 In this document I'm borrowing the type declarations from
 the Idris code.
 
-High Level
-==========
+High Level Combinators
+======================
 
 These are the forms in the higher level part of the language, called
 "algorithmic skeletons" in the paper.
@@ -93,8 +93,8 @@ transpose : {a: Type} -> {i: Size} -> {j: Size} ->
             Array (Array a i) j -> Array (Array a j) i
 ```
 
-Low Level
-=========
+Low Level Combinators
+=====================
 
 The low level forms are mostly specializations of the above "skeletons."
 
