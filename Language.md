@@ -15,7 +15,7 @@ Currently, they don't generate code directly. They must be rewritten into
 low level forms (see below) before code generation. These high level forms
 may co-exist with low level forms in the same expression.
 
-Some of these forms, like `reorder` (?), produce "views," which are basically
+Some of these forms, like `reorder`, or `split` produce "views," which are basically
 delayed index computations. 
 
 Map
