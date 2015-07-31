@@ -149,6 +149,15 @@ Scalar Language
 Option 1: black box scalar lang
 -------------------------------
 
+In this option we try to make it possible to talk about the semantics of array programs, without getting into the details of scalar programs.
+
+Thus, we need to view scalar programs as black box functions of type:
+
+```Haskell
+  [ArrayRef] -> [ReturnValue]
+```
+
+So, really these are "multi-hole" programs with slots for any `A[i]` references.  An `ArrayRef` actually is an index expression in some simplified grammar, capturing the `i` bit.
 
 
 Option 2: one specific scalar lang
