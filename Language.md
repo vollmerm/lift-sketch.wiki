@@ -78,6 +78,8 @@ iterate : {a: Type} -> {i: Size} -> {j: Size} ->
 Reorder
 -------
 
+This denotes that an array's order is not important. It is intended to be used just before a reduction.
+
 ```idris
 reorder : {a: Type} -> {i: Size} ->
           Array a i -> Array a i
