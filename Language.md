@@ -174,3 +174,13 @@ Language for Index Expressions
 
 Likewise, for the IR to support `A[i]` expressions in scalar code, there must be a portable notion of what index arithmetic expressions can go in `i`.  This *may* be the same language as for symbolic size expressions.
 
+Bounds and Limitations on Nested Parallelism
+============================================
+
+UNDER CONSTRUCTION.
+
+Do we allow a `map (map (map (map ... (fold ...) ...) ...) ...) arr` of arbitrary nesting depth?
+
+RRN: I believe we have to.  If we want to support arbitrary-dimensional arrays (like Accelerate), a 50-dim array would require 50-deep nested arrays.  Right?
+
+
