@@ -70,3 +70,5 @@ Vectorization rule:
 ```
 map M -> joinVec o map(mapVec M) o splitVec I
 ```
+
+For all formal details of these rules see http://homepages.inf.ed.ac.uk/msteuwer/papers/icfp2015.pdf
