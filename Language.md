@@ -141,3 +141,21 @@ Misc
    * splitVec
 
    * joinVec
+
+
+Scalar Language
+===============
+
+Option 1: black box scalar lang
+-------------------------------
+
+
+
+Option 2: one specific scalar lang
+----------------------------------
+
+
+
+
+
+
