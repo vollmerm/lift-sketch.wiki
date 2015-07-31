@@ -18,8 +18,7 @@ may co-exist with low level forms in the same expression.
 Some of these forms, like `reorder`, or `split` produce "views," which are basically
 delayed index computations. 
 
-Map
----
+### Map
 
 ```idris
 map : {a: Type} -> {b: Type} -> {i: Size} ->
@@ -27,24 +26,21 @@ map : {a: Type} -> {b: Type} -> {i: Size} ->
 
 ```
 
-Zip
----
+### Zip
 
 ```idris
 zip : {a: Type} -> {b: Type} -> {i: Size} ->
       Array a i -> Array b i -> Array (a, b) i
 ```
 
-Reduce
-------
+### Reduce
 
 ```idris
 reduce : {a: Type} -> {i: Size} ->
          ((a,a) -> a) -> a -> Array a i -> Array a 1
 ```
 
-Split
------
+### Split
 
 It should be obvious from the type what this function does. It's
 breaking up an array into chunks.
@@ -54,16 +50,14 @@ split : {a: Type} -> {i: Size} ->
         (n: Size) -> Array a (n * i) -> Array (Array a n) i
 ```
 
-Join
-----
+### Join
 
 ```idris
 join : {a: Type} -> {i: Size} -> {j: Size} ->
        Array (Array a i) j -> Array a (j * i)
 ```
 
-Iterate
--------
+### Iterate
 
 Note that this is not quite a perfect type declaration for `iterate`.
 The function passed to iterate should be able to artibrarily change
@@ -75,8 +69,7 @@ iterate : {a: Type} -> {i: Size} -> {j: Size} ->
           (n: Size) -> ( {m: Size} -> Array a (i * m) -> Array a m ) ->
 ```
 
-Reorder
--------
+### Reorder
 
 This denotes that an array's order is not important. It is intended to be used just before a reduction.
 
@@ -85,13 +78,13 @@ reorder : {a: Type} -> {i: Size} ->
           Array a i -> Array a i
 ```
 
-Transpose
----------
+### Transpose
 
 ```idris
 transpose : {a: Type} -> {i: Size} -> {j: Size} ->
             Array (Array a i) j -> Array (Array a j) i
 ```
+
 
 Low Level Combinators
 =====================
@@ -102,8 +95,7 @@ There are some restrictions that are not evident in the types of the
 functions. For example, nesting: the framework enforces rules on how these
 functions may be nested, but the current language design ignores this.
 
-Map
----
+### Map
 
 These functions are just aliases for `map` in the Idris code.
 
@@ -117,8 +109,7 @@ These functions are just aliases for `map` in the Idris code.
 
   * mapVec
 
-Reduce
-------
+### Reduce
 
 ```idris
 reduceSeq : {a: Type} -> {b: Type} -> {i: Size} ->
@@ -129,8 +120,7 @@ reducePart : {a: Type} -> {i: Size} ->
              Array a (n * i) -> Array a n
 ```
 
-Misc
-----
+### Misc
 
    * toGlobal
 
