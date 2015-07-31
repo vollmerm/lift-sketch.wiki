@@ -151,19 +151,25 @@ Option 1: black box scalar lang
 
 In this option we try to make it possible to talk about the semantics of array programs, without getting into the details of scalar programs.
 
-Thus, we need to view scalar programs as black box functions of type:
+Thus, we need to view scalar programs as black box functions which:
+
+ * Take scalar inputs (as "holes" or free variables) 
+ * Optionally read arrays at a given set of indexes (more holes, associated with a simplified index expression language)
+ * Take scalar outputs
+
+That is, something like:
 
 ```Haskell
-  [ArrayRef] -> [ReturnValue]
+  [InputValue] -> [ArrayRef] -> [ReturnValue]
 ```
 
-So, really these are "multi-hole" programs with slots for any `A[i]` references.  An `ArrayRef` actually is an index expression in some simplified grammar, capturing the `i` bit.
+Array references are anything of the form `A[i]`.  Again, an `ArrayRef` actually is an index expression in some simplified grammar, capturing the `i` bit.
 
 
 Option 2: one specific scalar lang
 ----------------------------------
 
-
+My proposal (RRN) is that we start with the Accelerate Scalar language here, which is a reasonably full featured scalar numeric lang.
 
 
 
