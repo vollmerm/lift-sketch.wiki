@@ -159,9 +159,9 @@ Array references are anything of the form `A[i]`.  Again, an `ArrayRef` actually
 Option 2: one specific scalar lang
 ----------------------------------
 
-My proposal (RRN) is that we start with the Accelerate Scalar language here, which is a reasonably full featured scalar numeric lang.  This language could be one implementation/instantiation of the black-box spec above.
+My proposal (RRN) is that we start with the Accelerate Scalar language here, which is a reasonably full featured scalar numeric lang.  Actually, this option is NOT mutually exclusive with Option (1).  The Accelerate `Exp` scalar language could be *one* implementation/instantiation of the black-box spec above, while not precluding others.
 
-Of course, there are actually some advantages to using raw OpenCL splices as the alternative instantiation of this black box spec.  They can include low-level code that uses shared and register memory and so on.
+In fact, there are actually some advantages to using raw OpenCL splices as the alternative instantiation of the black box spec.  They can include low-level code that uses shared and register memory and so on.
 
 
 
