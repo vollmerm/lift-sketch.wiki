@@ -183,4 +183,10 @@ Do we allow a `map (map (map (map ... (fold ...) ...) ...) ...) arr` of arbitrar
 
 RRN: I believe we have to.  If we want to support arbitrary-dimensional arrays (like Accelerate), a 50-dim array would require 50-deep nested arrays.  Right?
 
+Haskell Representation
+======================
 
+A simple AST and interpreter is under construction in this repo, under the `skel-haskell` directory. 
+
+One obvious next step would be to include a value-level representation of the array types described above,
+and update the interpreter to keep track of array sizes.
