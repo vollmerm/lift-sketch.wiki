@@ -73,6 +73,10 @@ them.
 Views
 -----
 
+NOTE: After our friday meeting, it seems like including views in the 
+language definition may be a bad idea---at least the high level
+language.
+
 Views are functions on indicies. Some of Lift's operations return
 views rather than arrays, and multiple calls to these operations
 in sequence accumulates these views.
