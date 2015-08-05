@@ -164,15 +164,23 @@ My proposal (RRN) is that we start with the Accelerate Scalar language here, whi
 In fact, there are actually some advantages to using raw OpenCL splices as the alternative instantiation of the black box spec.  They can include low-level code that uses shared and register memory and so on.
 
 
+Other Expression Languages
+==========================
+
 Language for Symbolic Size Expressions
-======================================
+--------------------------------------
 
 The Idris formulations above use a `Size` to parameterize the type of arrays.  In the portable IR, these need to exist in some small language of symbolic expressions.  What is it?
 
 Language for Index Expressions
-==============================
+------------------------------
 
 Likewise, for the IR to support `A[i]` expressions in scalar code, there must be a portable notion of what index arithmetic expressions can go in `i`.  This *may* be the same language as for symbolic size expressions.
+
+The Arithmetic Language
+-----------------------
+
+In the current Scala implementation, there is an "Arith" language. It appears to be simple arithmetic operations (variable arity?) with some other functions like `min` and `max` and other odds and ends. 
 
 Bounds and Limitations on Nested Parallelism
 ============================================
@@ -183,10 +191,9 @@ Do we allow a `map (map (map (map ... (fold ...) ...) ...) ...) arr` of arbitrar
 
 RRN: I believe we have to.  If we want to support arbitrary-dimensional arrays (like Accelerate), a 50-dim array would require 50-deep nested arrays.  Right?
 
+MV: I think this is fine. The problem comes when we have different kinds of maps.
+
 Haskell Representation
 ======================
 
-A simple AST and interpreter is under construction in this repo, under the `skel-haskell` directory. 
-
-One obvious next step would be to include a value-level representation of the array types described above,
-and update the interpreter to keep track of array sizes.
+Two examples of simple interpreters are under construction in this repo, under the `skel-haskell` directory. 
