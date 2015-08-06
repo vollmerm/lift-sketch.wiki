@@ -16,6 +16,61 @@ calcAccels epsilon bodies
                                    bodies
     in
     A.map move bodies
+
+accel   :: Exp R                -- ^ Smoothing parameter
+        -> Exp PointMass        -- ^ The point being accelerated
+        -> Exp PointMass        -- ^ Neighbouring point
+        -> Exp Accel
+accel epsilon pmi pmj = s *. r
+  where
+    mj          = massOfPointMass pmj
+    r           = positionOfPointMass pmj .-. positionOfPointMass pmi
+    rsqr        = dot r r + epsilon * epsilon
+    invr        = 1 / sqrt rsqr
+    invr3       = invr * invr * invr
+    s           = mj * invr3
+
+
+-- Body ------------------------------------------------------------------------
+--
+
+-- | Make a stationary Body of unit mass
+--
+unitBody :: Exp (Vec R) -> Exp Body
+unitBody pos = lift (pointmass, vec 0, vec 0)
+  where
+    pointmass = lift (pos, constant 1)          :: Exp PointMass
+
+-- | Take the Velocity of a Body
+--
+velocityOfBody :: Exp Body -> Exp Velocity
+velocityOfBody body = vel
+  where
+    (_, vel, _) = unlift body   :: (Exp PointMass, Exp Velocity, Exp Accel)
+
+-- | Take the Acceleration of a Body
+--
+accelOfBody :: Exp Body -> Exp Accel
+accelOfBody body = acc
+  where
+    (_, _, acc) = unlift body   :: (Exp PointMass, Exp Velocity, Exp Accel)
+
+-- | Take the PointMass of a Body
+--
+pointMassOfBody :: Exp Body -> Exp PointMass
+pointMassOfBody body = mp
+  where
+    (mp, _, _)  = unlift body   :: (Exp PointMass, Exp Velocity, Exp Accel)
+
+-- | Take the position or mass of a PointMass
+--
+positionOfPointMass :: Exp PointMass -> Exp Position
+positionOfPointMass = A.fst
+
+massOfPointMass :: Exp PointMass -> Exp Mass
+massOfPointMass = A.snd
+
+
 ```
 
 Lift
