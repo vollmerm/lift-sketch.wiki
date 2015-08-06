@@ -20,3 +20,33 @@ calcAccels epsilon bodies
 
 Lift
 ====
+
+```Scala
+    val N = Var("N")
+
+    val function = fun(
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      Float,
+      Float,
+      (x, y, z, velX, velY, velZ, mass, espSqr, deltaT) =>
+        MapGlb(fun(x1y1z1 =>
+
+            toGlobal(MapSeq(id))
+
+          o ReduceSeq(reduce, (0.0f, 0.0f, 0.0f))
+
+          o toLocal(MapSeq(fun(x2y2z2 =>
+              calcAcc(Get(x1y1z1, 0), Get(x1y1z1, 1), Get(x1y1z1, 2),
+                      Get(x2y2z2, 0), Get(x2y2z2, 1), Get(x2y2z2, 2),
+                      Get(x2y2z2, 6), espSqr))))
+                $ Zip(x, y, z, velX, velY, velZ, mass)
+
+        )) $ Zip(x, y, z, velX, velY, velZ, mass)
+    )
+```
