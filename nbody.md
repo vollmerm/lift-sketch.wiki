@@ -2,6 +2,7 @@ Accelerate
 ==========
 
 ```Haskell
+-- Naive2.hs
 -- | Calculate accelerations on these particles in a naïve O(n^2) way.
 --
 --   This maps a _sequential_ reduction to get the total contribution for this
