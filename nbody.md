@@ -73,6 +73,61 @@ massOfPointMass = A.snd
 
 ```
 
+CUDA code:
+
+```C
+#include <accelerate_cuda.h>
+extern "C" __global__ void map (const Int64 shIn0_0, const float * __restrict__ arrIn0_3, const float * __restrict__ arrIn0_2, const float * __restrict__ arrIn0_1, const float * __restrict__ arrIn0_0, const Int64 shOut_0, float * __restrict__ arrOut_2, float * __restrict__ arrOut_1, float * __restrict__ arrOut_0)
+{
+const int shapeSize = shOut_0;
+const int gridSize = blockDim.x * gridDim.x;
+int ix;
+
+for (ix = blockDim.x * blockIdx.x + threadIdx.x; ix < shapeSize; ix += gridSize) {
+const float x3 = arrIn0_3[ix];
+const float x2 = arrIn0_2[ix];
+const float x1 = arrIn0_1[ix];
+float lv00;
+float lv01;
+float lv02;
+Int64 lv03;
+Word8 lv10;
+
+lv03 = (Int64) 0;
+lv02 = 0.0f;
+lv01 = 0.0f;
+lv00 = 0.0f;
+lv10 = lv03 < shIn0_0;
+while (lv10) {
+const float v3 = arrIn0_3[lv03];
+const float v4 = arrIn0_2[lv03];
+const float v5 = arrIn0_1[lv03];
+const float v6 = arrIn0_0[lv03];
+const float v7 = v3 - x3;
+const float v8 = v4 - x2;
+const float v9 = v5 - x1;
+const float v11 = v6 * ({ const float v10 = 1.0f / sqrtf(0.80999994f + (v7 * v7 + v8 * v8 + v9 * v9));  ; v10 * v10 * v10; });
+const float v12 = v11 * v7;
+const float v13 = v11 * v8;
+const float v14 = v11 * v9;
+const Int64 lv23 = (Int64) 1 + lv03;
+const float lv22 = lv02 + v12;
+const float lv21 = lv01 + v13;
+const float lv20 = lv00 + v14;
+
+lv03 = lv23;
+lv02 = lv22;
+lv01 = lv21;
+lv00 = lv20;
+lv10 = lv03 < shIn0_0;
+}
+arrOut_2[ix] = lv02;
+arrOut_1[ix] = lv01;
+arrOut_0[ix] = lv00;
+}
+}
+```
+
 Lift
 ====
 
