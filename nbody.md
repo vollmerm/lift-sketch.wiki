@@ -191,7 +191,8 @@ val calcAcc =
 
 
 ```OpenCL
-ne Tuple_float_float_float_DEFINED
+#ifndef Tuple_float_float_float_DEFINED
+#define Tuple_float_float_float_DEFINED
 typedef struct {
   float _0;
   float _1;
