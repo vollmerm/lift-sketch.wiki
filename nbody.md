@@ -188,3 +188,90 @@ val calcAcc =
           )) $ Zip(x, y, z, mass)
     )
 ```
+
+
+```OpenCL
+ne Tuple_float_float_float_DEFINED
+typedef struct {
+  float _0;
+  float _1;
+  float _2;
+} Tuple_float_float_float;
+#endif
+Tuple_float_float_float calcAcc(float x1, float y1, float z1, float x2, float y2, float z2, float mass2, float espSqr) {typedef Tuple_float_float_float Tuple; {
+  float4 r = (x1 - x2, y1 - y2, z1 - z2, 0.0f);
+  float distSqr = r.x + r.y + r.z;
+  float invDist = 1.0f / sqrt(distSqr + espSqr);
+  float invDistCube = invDist * invDist * invDist;
+  float s = invDistCube * mass2;
+  Tuple acc = {s * r.x, s * r.y, s * r.z};
+  return acc;
+}
+ }
+#ifndef Tuple_float_float_float_DEFINED
+#define Tuple_float_float_float_DEFINED
+typedef struct {
+  float _0;
+  float _1;
+  float _2;
+} Tuple_float_float_float;
+#endif
+Tuple_float_float_float reduce(Tuple_float_float_float x, Tuple_float_float_float y) {typedef Tuple_float_float_float Tuple; { Tuple t = {x._0 + y._0, x._1 + y._1, x._2 + y._2}; return t;}}
+#ifndef Tuple_float_float_float_DEFINED
+#define Tuple_float_float_float_DEFINED
+typedef struct {
+  float _0;
+  float _1;
+  float _2;
+} Tuple_float_float_float;
+#endif
+#ifndef Tuple_float_float_float_float_float_float_float_DEFINED
+#define Tuple_float_float_float_float_float_float_float_DEFINED
+typedef struct {
+  float _0;
+  float _1;
+  float _2;
+  float _3;
+  float _4;
+  float _5;
+  float _6;
+} Tuple_float_float_float_float_float_float_float;
+#endif
+Tuple_float_float_float_float_float_float_float update(float x, float y, float z, float velX, float velY, float velZ, float mass, float deltaT, Tuple_float_float_float acceleration) {typedef Tuple_float_float_float Tuple0; typedef Tuple_float_float_float_float_float_float_float Tuple1;{
+  float px = velX * deltaT + 0.5f * acceleration._0 * deltaT * deltaT;
+  float py = velY * deltaT + 0.5f * acceleration._1 * deltaT * deltaT;
+  float pz = velZ * deltaT + 0.5f * acceleration._2 * deltaT * deltaT;
+  Tuple1 t = {x + px, y + py, z + pz,
+              velX + acceleration._0 * deltaT,
+              velY + acceleration._1 * deltaT,
+              velZ + acceleration._2 * deltaT, mass};
+  return t;
+}
+      }
+
+kernel void KERNEL(global Tuple_float_float_float_float_float_float_float* v__33, const global float* restrict v__6, const global float* restrict v__7, const global float* restrict v__8, const global float* restrict v__9, const global float* restrict v__10, const global float* restrict v__11, const global float* restrict v__12, local Tuple_float_float_float* v__19, float v__13, float v__14, int v_N_0) {
+  Tuple_float_float_float v__17;
+  for (int v_gl_id_5 = get_global_id(0); v_gl_id_5 < v_N_0; v_gl_id_5 += get_global_size(0)) {
+    Tuple_float_float_float v__89 = {0.0,0.0,0.0};
+    v__17 = v__89;
+    /* map_seq */
+    for (int v_i_4 = 0; v_i_4 < v_N_0; v_i_4 += 1) {
+      v__19[v_i_4] = calcAcc(v__6[v_gl_id_5], v__7[v_gl_id_5], v__8[v_gl_id_5], v__6[v_i_4], v__7[v_i_4], v__8[v_i_4], v__12[v_i_4], v__13);
+    }
+    /* map_seq */
+    {
+      /* reduce_seq */
+      for (int v_i_3 = 0; v_i_3 < v_N_0; v_i_3 += 1) {
+        v__17 = reduce(v__17, v__19[v_i_3]);
+      }
+      /* reduce_seq */
+    }
+    /* map_seq */
+    {
+      int v_i_2 = 0;
+      v__33[v_gl_id_5] = update(v__6[v_gl_id_5], v__7[v_gl_id_5], v__8[v_gl_id_5], v__9[v_gl_id_5], v__10[v_gl_id_5], v__11[v_gl_id_5], v__12[v_gl_id_5], v__14, v__17);
+    }
+    /* map_seq */
+  }
+}
+```
