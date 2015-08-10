@@ -158,34 +158,54 @@ val calcAcc =
                   TupleType(Float, Float, Float)),
               TupleType(Float, Float, Float))
 
-    val idT3 = UserFun("id", "x", "{ return x; }",
-                       TupleType(Float, Float, Float),
-                       TupleType(Float, Float, Float))
+    val update =
+      UserFun("update",
+              Array("x", "y", "z", "velX", "velY", "velZ", "mass",
+                    "deltaT", "acceleration"),
+      """|{
+         |  float px = velX * deltaT + 0.5f * acceleration._0 * deltaT * deltaT;
+         |  float py = velY * deltaT + 0.5f * acceleration._1 * deltaT * deltaT;
+         |  float pz = velZ * deltaT + 0.5f * acceleration._2 * deltaT * deltaT;
+         |  Tuple1 t = {x + px, y + py, z + pz,
+         |              velX + acceleration._0 * deltaT,
+         |              velY + acceleration._1 * deltaT,
+         |              velZ + acceleration._2 * deltaT, mass};
+         |  return t;
+         |}
+      """.stripMargin,
+              Seq(Float, Float, Float, Float, Float, Float, Float,
+                  Float, TupleType(Float, Float, Float)),
+              TupleType(Float, Float, Float, Float, Float, Float, Float))
 
     val N = Var("N")
 
-    val function =
-      fun(
-        ArrayType(Float, N),
-        ArrayType(Float, N),
-        ArrayType(Float, N),
-        ArrayType(Float, N),
-        Float,
-        (x, y, z, mass, espSqr) =>
-          MapGlb(fun(x1y1z1 =>
+    val function = fun(
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      ArrayType(Float, N),
+      Float,
+      Float,
+      (x, y, z, velX, velY, velZ, mass, espSqr, deltaT) =>
+        MapGlb(fun(x1y1z1 =>
 
-            toGlobal(MapSeq(idT3))
+            toGlobal(MapSeq(fun(acceleration =>
+              update(Get(x1y1z1, 0), Get(x1y1z1, 1), Get(x1y1z1, 2),
+                     Get(x1y1z1, 3), Get(x1y1z1, 4), Get(x1y1z1, 5),
+                     Get(x1y1z1, 6), deltaT, acceleration))))
 
-            o ReduceSeq(reduce, (0.0f, 0.0f, 0.0f))
+          o ReduceSeq(reduce, (0.0f, 0.0f, 0.0f))
 
-            o toLocal(MapSeq(fun(x2y2z2 =>
-                calcAcc(Get(x1y1z1, 0), Get(x1y1z1, 1), Get(x1y1z1, 2),
-                        Get(x2y2z2, 0), Get(x2y2z2, 1), Get(x2y2z2, 2),
-                        Get(x2y2z2, 3), espSqr))))
+          o toLocal(MapSeq(fun(x2y2z2 =>
+              calcAcc(Get(x1y1z1, 0), Get(x1y1z1, 1), Get(x1y1z1, 2),
+                      Get(x2y2z2, 0), Get(x2y2z2, 1), Get(x2y2z2, 2),
+                      Get(x2y2z2, 6), espSqr))))
+                $ Zip(x, y, z, velX, velY, velZ, mass)
 
-            $ Zip(x, y, z, mass)
-
-          )) $ Zip(x, y, z, mass)
+        )) $ Zip(x, y, z, velX, velY, velZ, mass)
     )
 ```
 
