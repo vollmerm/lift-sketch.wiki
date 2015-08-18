@@ -77,16 +77,20 @@ CUDA code:
 
 ```C
 #include <accelerate_cuda.h>
-extern "C" __global__ void map (const Int64 shIn0_0, const float * __restrict__ arrIn0_3, const float * __restrict__ arrIn0_2, const float * __restrict__ arrIn0_1, const float * __restrict__ arrIn0_0, const Int64 shOut_0, float * __restrict__ arrOut_2, float * __restrict__ arrOut_1, float * __restrict__ arrOut_0)
+extern "C" __global__ void map (const float * __restrict__ arrIn0_0, const Int64 shIn1_0, const float * __restrict__ arrIn1_9, const float * __restrict__ arrIn1_8, const float * __restrict__ arrIn1_7, const float * __restrict__ arrIn1_6, const float * __restrict__ arrIn1_5, const float * __restrict__ arrIn1_4, const float * __restrict__ arrIn1_3, const float * __restrict__ arrIn1_2, const float * __restrict__ arrIn1_1, const float * __restrict__ arrIn1_0, const Int64 shOut_0, float * __restrict__ arrOut_9, float * __restrict__ arrOut_8, float * __restrict__ arrOut_7, float * __restrict__ arrOut_6, float * __restrict__ arrOut_5, float * __restrict__ arrOut_4, float * __restrict__ arrOut_3, float * __restrict__ arrOut_2, float * __restrict__ arrOut_1, float * __restrict__ arrOut_0)
 {
 const int shapeSize = shOut_0;
 const int gridSize = blockDim.x * gridDim.x;
 int ix;
 
 for (ix = blockDim.x * blockIdx.x + threadIdx.x; ix < shapeSize; ix += gridSize) {
-const float x3 = arrIn0_3[ix];
-const float x2 = arrIn0_2[ix];
-const float x1 = arrIn0_1[ix];
+const float x9 = arrIn1_9[ix];
+const float x8 = arrIn1_8[ix];
+const float x7 = arrIn1_7[ix];
+const float x6 = arrIn1_6[ix];
+const float x5 = arrIn1_5[ix];
+const float x4 = arrIn1_4[ix];
+const float x3 = arrIn1_3[ix];
 float lv00;
 float lv01;
 float lv02;
@@ -97,15 +101,15 @@ lv03 = (Int64) 0;
 lv02 = 0.0f;
 lv01 = 0.0f;
 lv00 = 0.0f;
-lv10 = lv03 < shIn0_0;
+lv10 = lv03 < shIn1_0;
 while (lv10) {
-const float v3 = arrIn0_3[lv03];
-const float v4 = arrIn0_2[lv03];
-const float v5 = arrIn0_1[lv03];
-const float v6 = arrIn0_0[lv03];
-const float v7 = v3 - x3;
-const float v8 = v4 - x2;
-const float v9 = v5 - x1;
+const float v3 = arrIn1_9[lv03];
+const float v4 = arrIn1_8[lv03];
+const float v5 = arrIn1_7[lv03];
+const float v6 = arrIn1_6[lv03];
+const float v7 = v3 - x9;
+const float v8 = v4 - x8;
+const float v9 = v5 - x7;
 const float v11 = v6 * ({ const float v10 = 1.0f / sqrtf(0.80999994f + (v7 * v7 + v8 * v8 + v9 * v9));  ; v10 * v10 * v10; });
 const float v12 = v11 * v7;
 const float v13 = v11 * v8;
@@ -119,11 +123,31 @@ lv03 = lv23;
 lv02 = lv22;
 lv01 = lv21;
 lv00 = lv20;
-lv10 = lv03 < shIn0_0;
+lv10 = lv03 < shIn1_0;
 }
-arrOut_2[ix] = lv02;
-arrOut_1[ix] = lv01;
-arrOut_0[ix] = lv00;
+
+const Int64 v15 = 0;
+const float v16 = arrIn0_0[v15];
+const float v17 = x6 * lv02;
+const float v18 = x6 * lv01;
+const float v19 = x6 * lv00;
+const float v20 = v16 * x5;
+const float v21 = v16 * x4;
+const float v22 = v16 * x3;
+const float v23 = v16 * v17;
+const float v24 = v16 * v18;
+const float v25 = v16 * v19;
+
+arrOut_9[ix] = x9 + v20;
+arrOut_8[ix] = x8 + v21;
+arrOut_7[ix] = x7 + v22;
+arrOut_6[ix] = x6;
+arrOut_5[ix] = x5 + v23;
+arrOut_4[ix] = x4 + v24;
+arrOut_3[ix] = x3 + v25;
+arrOut_2[ix] = v17;
+arrOut_1[ix] = v18;
+arrOut_0[ix] = v19;
 }
 }
 ```
